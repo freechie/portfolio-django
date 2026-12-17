@@ -35,6 +35,12 @@ def index(request):
         'projects': projects,
     })
 
+def devtools(request):
+    return render(request, 'django_portion/devtools.html')
+
+def algorithms(request):
+    return render(request, 'django_portion/algorithms.html')
+
 def project_detail(request, pk):
     project = get_object_or_404(Project, pk=pk)
     return render(request, 'django_portion/project_detail.html', {'project': project})

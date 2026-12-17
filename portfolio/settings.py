@@ -37,7 +37,9 @@ DEBUG = env("DEBUG")
 
 # A list of host/domain names that this Django site can serve.
 # This is a security measure to prevent HTTP Host header attacks.
-ALLOWED_HOSTS = ['localhost', '[::1]', '127.0.0.1']
+ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '[::1]', '127.0.0.1'])
+if os.environ.get('VERCEL'):
+    ALLOWED_HOSTS.append('.vercel.app')
 
 
 # ==============================================================================
@@ -167,10 +169,10 @@ WSGI_APPLICATION = "portfolio.wsgi.application"
 # Database configuration. This example uses SQLite, which is file-based.
 # For production, you would typically use a DATABASE_URL from your .env file.
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": env.db(
+        "DATABASE_URL",
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+    )
 }
 
 
@@ -228,30 +230,40 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # THIRD-PARTY APP CONFIGURATION
 # ==============================================================================
 # Configuration for caching. This setup uses Memcached.
-CACHES = {
-    # The default cache backend for general use.
-    "default": {
-        "BACKEND": "django.core.cache.backends.memcached.PyMemcacheCache",
-        "LOCATION": "127.0.0.1:11211",
-        "OPTIONS": {
-            "no_delay": True,
-            "ignore_exc": True,
-            "max_pool_size": 4,
-            "use_pooling": True,
+if os.environ.get("VERCEL"):
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
         },
-    },
-    # A separate cache configuration specifically for rate-limiting.
-    'cache-for-ratelimiting': {
-        "BACKEND": "django.core.cache.backends.memcached.PyMemcacheCache",
-        "LOCATION": "127.0.0.1:11211",
-        "OPTIONS": {
-            "no_delay": True,
-            "ignore_exc": True,
-            "max_pool_size": 4,
-            "use_pooling": True,
+        "cache-for-ratelimiting": {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
         },
-    },
-}
+    }
+else:
+    CACHES = {
+        # The default cache backend for general use.
+        "default": {
+            "BACKEND": "django.core.cache.backends.memcached.PyMemcacheCache",
+            "LOCATION": "127.0.0.1:11211",
+            "OPTIONS": {
+                "no_delay": True,
+                "ignore_exc": True,
+                "max_pool_size": 4,
+                "use_pooling": True,
+            },
+        },
+        # A separate cache configuration specifically for rate-limiting.
+        'cache-for-ratelimiting': {
+            "BACKEND": "django.core.cache.backends.memcached.PyMemcacheCache",
+            "LOCATION": "127.0.0.1:11211",
+            "OPTIONS": {
+                "no_delay": True,
+                "ignore_exc": True,
+                "max_pool_size": 4,
+                "use_pooling": True,
+            },
+        },
+    }
 
 # Tells the `django-ratelimit` app to use the specific cache alias defined above.
 RATELIMIT_USE_CACHE = 'cache-for-ratelimiting'
@@ -275,6 +287,8 @@ CORS_ALLOWED_ORIGINS = [
 # frontend and backend are on different subdomains or ports.
 CSRF_TRUSTED_ORIGINS = [
     "http://127.0.0.1:3000",
+    "https://johnrmolina.vercel.app",
+    "https://*.vercel.app",
 ]
 
 # Configuration for `django-webpack-loader` to find the stats file generated
@@ -348,7 +362,7 @@ WAGTAIL_SITE_NAME = "Your Portfolio"
 if env("DEBUG"):
     WAGTAILADMIN_BASE_URL = "http://127.0.0.1:8000"
 else:
-    WAGTAILADMIN_BASE_URL = "https://your-domain.com"
+    WAGTAILADMIN_BASE_URL = env("WAGTAILADMIN_BASE_URL", default="https://johnrmolina.vercel.app")
 
 # Wagtail image upload limits
 WAGTAILIMAGES_MAX_UPLOAD_SIZE = 5242880  # 5 MB
@@ -372,6 +386,7 @@ WAGTAIL_SNIPPETS_ENABLED = True
 # The settings in this block are only activated when DEBUG is False.
 # This prevents them from causing issues in local development (like HTTPS redirects).
 if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     # Tells the browser to only send the CSRF cookie over HTTPS connections.
     CSRF_COOKIE_SECURE = True
     # Tells the browser to only send the session cookie over HTTPS connections.

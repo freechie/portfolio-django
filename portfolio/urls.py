@@ -41,6 +41,8 @@ urlpatterns = [
     path('skills/', django_portion_views.skills_index, name='skills_index'),
     path('resume/', django_portion_views.resume, name='resume'),
     path('contact/', django_portion_views.contact, name='contact'),
+    path('devtools/', django_portion_views.devtools, name='devtools'),
+    path('algorithms/', django_portion_views.algorithms, name='algorithms'),
     
     # API and Third Party
     path('api/', include(router.urls)),

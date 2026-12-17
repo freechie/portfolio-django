@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Introduction to Algorithms</title>
+    <script nonce="{{ request.csp_nonce }}">
+      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: light)").matches
+        ? "light"
+        : "dark";
+    </script>
+    <link rel="stylesheet" href="{% static 'django_portion/algorithms/styles.css' %}" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <header class="top">
+      <a class="github" href="{% url 'index' %}">Portfolio</a>
+      <a
+        class="github"
+        href="https://github.com/freechie/intro-to-algorithms"
+        target="_blank"
+        rel="noopener noreferrer"
+      >GitHub</a>
+      <button class="theme-toggle" id="theme-toggle" type="button">Theme</button>
+    </header>
+
+    <main id="main">
+      <h1>Introduction to Algorithms</h1>
+      <p class="lead">
+        Open <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY.org">STUDY.org</a>
+        and do that day's UDAR TODO first.
+      </p>
+
+      <section>
+        <h2>Now</h2>
+        <ol class="items">
+          <li>
+            <div>
+              <p class="item-title">UDAR SQL, Monday</p>
+              <p class="item-meta">
+                Take 40 minutes.
+                <a href="https://sqlbolt.com/lesson/1">SQLBolt lesson 1</a>
+                and
+                <a href="https://sqlbolt.com/lesson/2">lesson 2</a>,
+                then the short.
+                After that, 5 hours on
+                <a href="https://outlier.ai/">Outlier</a>
+                or
+                <a href="https://app.joinhandshake.com/">Handshake</a>.
+                The week is the UDAR heading in
+                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY.org">STUDY.org</a>.
+              </p>
+            </div>
+            <span class="status status--todo">Not started</span>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Done</h2>
+        <ul class="items">
+          <li>
+            <div>
+              <p class="item-title">Udemy intro, recursion, arrays, and strings</p>
+              <p class="item-meta">
+                The finished sections are on the
+                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/tasks/todo.md">task list</a>.
+              </p>
+            </div>
+            <span class="status status--done">Done</span>
+          </li>
+          <li>
+            <div>
+              <p class="item-title"><code>Array&lt;T&gt;</code></p>
+              <p class="item-meta">
+                Templates, iterators, resize, and duplicate checks are in
+                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h">array.h</a>.
+              </p>
+            </div>
+            <span class="status status--done">Done</span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Next</h2>
+        <ul class="items">
+          <li>
+            <div>
+              <p class="item-title">C++ revival</p>
+              <p class="item-meta">
+                Take 45 minutes with the array you already have.
+                Compile
+                <a href="https://github.com/freechie/intro-to-algorithms/tree/main/cpp/DSA-Project">DSA-Project</a>,
+                then read
+                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h#L49">Append</a>,
+                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h#L50">Insert</a>,
+                and
+                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h#L57">BinarySearchLoop</a>.
+                The steps are in the
+                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY_PLAN.md">study plan</a>.
+              </p>
+            </div>
+            <span class="status status--next">Next</span>
+          </li>
+          <li>
+            <div>
+              <p class="item-title">Makefile and CMake</p>
+              <p class="item-meta">
+                This is still open on the
+                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/tasks/todo.md">task list</a>.
+                <a href="https://github.com/freechie/intro-to-algorithms/tree/main/cpp/DSA-Project">DSA-Project</a>
+                has no Makefile yet.
+              </p>
+            </div>
+            <span class="status status--progress">In progress</span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Later</h2>
+        <p class="later">
+          After the revival, week 2 in the
+          <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY_PLAN.md">study plan</a>
+          is a singly linked list.
+          Add insert at the head, insert at the tail, delete, and reverse.
+          Each lecture in that plan names the CLRS sections to read with it.
+          If you get stuck on Contains Duplicate, open
+          <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-1-algorithms-and-computation/">lecture 1 on OCW</a>.
+          Diagonal, upper, and symmetric matrices can wait.
+          Lower triangular is done.
+          Merge sort and quick sort wait until the linked list exists.
+        </p>
+      </section>
+    </main>
+    <script src="{% static 'django_portion/algorithms/script.js' %}"></script>
+  </body>
+</html>
