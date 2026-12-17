@@ -24,6 +24,28 @@ urlpatterns = [
     # Silence service-worker.js 404s
     path('service-worker.js', lambda r: HttpResponse("", content_type="application/javascript")),
 
+    # SEO: robots.txt and sitemap.xml
+    path(
+        'robots.txt',
+        lambda r: HttpResponse(
+            "User-agent: *\nAllow: /\nSitemap: https://johnmolina.vercel.app/sitemap.xml\n",
+            content_type="text/plain",
+        ),
+    ),
+    path(
+        'sitemap.xml',
+        lambda r: HttpResponse(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(
+                f"  <url><loc>https://johnmolina.vercel.app{p}</loc></url>\n"
+                for p in ("/", "/projects/", "/blog/", "/contact/", "/devtools/", "/algorithms/")
+            )
+            + "</urlset>\n",
+            content_type="application/xml",
+        ),
+    ),
+
     # Wagtail admin
     path(settings.WAGTAIL_ADMIN_URL, include(wagtailadmin_urls)),
     
