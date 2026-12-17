@@ -81,6 +81,32 @@ PROJECTS = [
         "contribution_role": "Creator & Developer",
         "tags": ["swift", "audio", "music"],
     },
+    {
+        "title": "C++20 Inventory CLI",
+        "description": (
+            "C++20 command-line application for managing inventory records "
+            "with quantities, prices, dates, and validated CSV persistence."
+        ),
+        "repo_link": "https://github.com/freechie/cpp-inventory-cli",
+        "technologies": "C++20, CSV, CLI",
+        "status": "in_progress",
+        "is_featured": False,
+        "contribution_role": "Systems Developer",
+        "tags": ["cpp", "cli"],
+    },
+    {
+        "title": "Operating Systems Lab",
+        "description": (
+            "CPU scheduling in C and Java, producer-consumer synchronization, "
+            "address translation, and virtual memory management."
+        ),
+        "repo_link": "https://github.com/freechie/operating-systems-coursework",
+        "technologies": "C, Java, Concurrency, Virtual Memory",
+        "status": "completed",
+        "is_featured": False,
+        "contribution_role": "Systems Developer",
+        "tags": ["c", "java", "systems"],
+    },
 ]
 
 

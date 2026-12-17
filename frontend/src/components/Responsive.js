@@ -30,6 +30,7 @@ const TAG_LABELS = {
   python: "Python",
   plotly: "Plotly",
   swift: "Swift",
+  cpp: "C++",
   "data-analysis": "Data Analysis",
   "data-quality": "Data Quality",
 };
