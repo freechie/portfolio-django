@@ -1,20 +1,20 @@
 {
   "status": "done",
   "assets": {
-    "frontend-8e58b9bed18bed0450f6.js": {
-      "name": "frontend-8e58b9bed18bed0450f6.js",
-      "path": "/Users/what/Sites/portfolio-django/frontend/static/frontend/frontend-8e58b9bed18bed0450f6.js",
-      "publicPath": "/static/frontend/frontend-8e58b9bed18bed0450f6.js"
+    "frontend-26cff42907c57068043d.js": {
+      "name": "frontend-26cff42907c57068043d.js",
+      "path": "/Users/what/Sites/portfolio-django/frontend/static/frontend/frontend-26cff42907c57068043d.js",
+      "publicPath": "/static/frontend/frontend-26cff42907c57068043d.js"
     },
-    "frontend-8e58b9bed18bed0450f6.js.LICENSE.txt": {
-      "name": "frontend-8e58b9bed18bed0450f6.js.LICENSE.txt",
-      "path": "/Users/what/Sites/portfolio-django/frontend/static/frontend/frontend-8e58b9bed18bed0450f6.js.LICENSE.txt",
-      "publicPath": "/static/frontend/frontend-8e58b9bed18bed0450f6.js.LICENSE.txt"
+    "frontend-26cff42907c57068043d.js.LICENSE.txt": {
+      "name": "frontend-26cff42907c57068043d.js.LICENSE.txt",
+      "path": "/Users/what/Sites/portfolio-django/frontend/static/frontend/frontend-26cff42907c57068043d.js.LICENSE.txt",
+      "publicPath": "/static/frontend/frontend-26cff42907c57068043d.js.LICENSE.txt"
     }
   },
   "chunks": {
     "frontend": [
-      "frontend-8e58b9bed18bed0450f6.js"
+      "frontend-26cff42907c57068043d.js"
     ]
   },
   "publicPath": "/static/frontend/"

@@ -12,6 +12,8 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/analytics": "^2.0.1",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
     "react-icons": "^5.1.0",
