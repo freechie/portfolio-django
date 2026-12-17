@@ -209,5 +209,12 @@
       src="{% static '/django_portion/base.js' %}"
       nonce="{{ request.csp_nonce }}"
     ></script>
+    {% if not debug %}
+    <script
+      defer
+      src="/_vercel/insights/script.js"
+      nonce="{{ request.csp_nonce }}"
+    ></script>
+    {% endif %}
   </body>
 </html>
