@@ -41,7 +41,7 @@ DEBUG = env("DEBUG")
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '[::1]', '127.0.0.1'])
 if os.environ.get('VERCEL'):
     for vercel_host in (
-        'johnrmolina.vercel.app',
+        'johnmolina.vercel.app',
         os.environ.get('VERCEL_URL'),
         os.environ.get('VERCEL_PROJECT_PRODUCTION_URL'),
         os.environ.get('VERCEL_BRANCH_URL'),
@@ -309,7 +309,7 @@ CSRF_TRUSTED_ORIGINS = env.list(
     'CSRF_TRUSTED_ORIGINS',
     default=[
         "http://127.0.0.1:3000",
-        "https://johnrmolina.vercel.app",
+        "https://johnmolina.vercel.app",
     ],
 )
 if os.environ.get('VERCEL'):
@@ -355,7 +355,7 @@ EMAIL_PORT = env.int("EMAIL_PORT", default=587)
 EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
 EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@johnrmolina.vercel.app")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@johnmolina.vercel.app")
 CONTACT_EMAIL = env("CONTACT_EMAIL", default="jrm90@me.com")
 
 
@@ -416,7 +416,7 @@ WAGTAIL_SITE_NAME = "Your Portfolio"
 if env("DEBUG"):
     WAGTAILADMIN_BASE_URL = "http://127.0.0.1:8000"
 else:
-    WAGTAILADMIN_BASE_URL = env("WAGTAILADMIN_BASE_URL", default="https://johnrmolina.vercel.app")
+    WAGTAILADMIN_BASE_URL = env("WAGTAILADMIN_BASE_URL", default="https://johnmolina.vercel.app")
 
 # Wagtail image upload limits
 WAGTAILIMAGES_MAX_UPLOAD_SIZE = 5242880  # 5 MB
