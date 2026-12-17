@@ -79,13 +79,6 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta name="csp-nonce" content="{{ request.csp_nonce }}" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
-    />
-
     {% tailwind_css %}
 
     <link
@@ -106,81 +99,63 @@
     <div class="flex-grow">
       <header>
         <nav
-          class="sticky top-0 z-10 flex items-center justify-between border-b-2 flex-wrap bg-gradient-to-r from-celestialblue-800 to-indigo-600 border-slate-950 dark:border-slate-700 dark:bg-gradient-to-tr dark:from-celestialblue-200 dark:to-indigo-900 text-cyan-50"
+          class="sticky top-0 z-10 border-b-2 bg-gradient-to-r from-celestialblue-800 to-indigo-600 border-slate-950 dark:border-slate-700 dark:bg-gradient-to-tr dark:from-celestialblue-200 dark:to-indigo-900 text-cyan-50"
         >
-          <div class="max-w-5xl mx-auto px-4 flex-shrink-0 mr-4">
-            <div class="flex items-center justify-between h-16">
-              <a
-                href="/"
-                class="font-bold text-5xl tracking-tight"
-                aria-label="Home"
-                >🌌</a
-              >
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between flex-wrap">
+            <div class="flex-shrink-0">
+              <div class="flex items-center justify-between h-16">
+                <a
+                  href="/"
+                  class="avatar-fade-in font-bold text-5xl tracking-tight"
+                  aria-label="Home"
+                  >🌌</a
+                >
+              </div>
             </div>
-          </div>
-          <div
-            class="flex-none block lg:hidden pr-4"
-            id="menu-toggle-container"
-          >
-            <button
-              id="menu-toggle"
-              class="flex items-center px-2 py-2 border-2 rounded text-success border-success hover:text-indigo-800 hover:border-indigo-800"
+            <div
+              class="flex-none block lg:hidden"
+              id="menu-toggle-container"
             >
-              <svg
-                class="fill-current h-4 w-4"
-                viewBox="0 0 20 20"
-                xmlns="http://www.w3.org/2000/svg"
+              <button
+                id="menu-toggle"
+                class="flex items-center px-2 py-2 border-2 rounded text-success border-success hover:text-indigo-800 hover:border-indigo-800"
               >
-                <title>Menu</title>
-                <path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z" />
-              </svg>
-            </button>
-          </div>
-          <div
-            class="w-full block flex-grow lg:flex lg:w-auto md:text-center sm:text-right"
-            id="menu"
-          >
-            <div class="flex-1 text-lg space-x-3 p-4 py-4 lg:flex-grow">
-              <a
-                href="/"
-                class="block lg:inline-block lg:mt-0 dark:text-platinum-500 hover:text-celestialblue-700 pl-3"
-                >Home</a
-              >
-              <a
-                href="{% url 'project_index' %}"
-                class="block lg:inline-block lg:mt-0 dark:text-platinum-500 hover:text-celestialblue-700"
-                >Projects</a
-              >
-              <a
-                href="/blog/"
-                class="block lg:inline-block lg:mt-0 dark:text-platinum-500 hover:text-celestialblue-700"
-                >Blog</a
-              >
-              <a
-                href="{% url 'about_me' %}"
-                class="block lg:inline-block lg:mt-0 dark:text-platinum-500 hover:text-celestialblue-700"
-                >About</a
-              >
-              <a
-                href="{% url 'resume' %}"
-                class="block lg:inline-block lg:mt-0 dark:text-platinum-500 hover:text-celestialblue-700"
-                >Resume</a
-              >
-              <a
-                href="{% url 'contact' %}"
-                class="block lg:inline-block lg:mt-0 dark:text-platinum-500 hover:text-celestialblue-700"
-                >Contact</a
-              >
-              <a
-                href="{% url 'devtools' %}"
-                class="block lg:inline-block lg:mt-0 dark:text-platinum-500 hover:text-celestialblue-700"
-                >DevTools</a
-              >
-              <a
-                href="{% url 'algorithms' %}"
-                class="block lg:inline-block lg:mt-0 dark:text-platinum-500 hover:text-celestialblue-700"
-                >Algorithms</a
-              >
+                <svg
+                  class="fill-current h-4 w-4"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <title>Menu</title>
+                  <path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z" />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="w-full block lg:flex lg:items-center lg:w-auto lg:justify-end text-center lg:text-right"
+              id="menu"
+            >
+              <div class="avatar-fade-in flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6 text-lg py-4 lg:py-0">
+                <a
+                  href="/"
+                  class="block lg:inline-block dark:text-platinum-500 hover:text-celestialblue-700"
+                  >Home</a
+                >
+                <a
+                  href="{% url 'project_index' %}"
+                  class="block lg:inline-block dark:text-platinum-500 hover:text-celestialblue-700"
+                  >Projects</a
+                >
+                <a
+                  href="/blog/"
+                  class="block lg:inline-block dark:text-platinum-500 hover:text-celestialblue-700"
+                  >Blog</a
+                >
+                <a
+                  href="{% url 'contact' %}"
+                  class="block lg:inline-block dark:text-platinum-500 hover:text-celestialblue-700"
+                  >Contact</a
+                >
+              </div>
             </div>
           </div>
         </nav>
@@ -192,36 +167,37 @@
       </main>
     </div>
     <footer
-      class="text-platinum-500 bg-gradient-to-bl from-celestialblue-600 to-indigo-700 border-slate-950 dark:bg-gradient-to-l dark:from-celestialblue-200 dark:to-indigo-900 border-t-2 dark:border-slate-900 dark:text-cyan-50 w-full text-lg"
+      class="text-cyan-50 bg-gradient-to-bl from-celestialblue-600 to-indigo-700 border-t-2 border-slate-950 dark:bg-gradient-to-l dark:from-celestialblue-200 dark:to-indigo-900 dark:border-slate-900 w-full text-base"
     >
-      <div class="max-w-6xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
-        <div class="text-center">
-          <p>© 2026 John R. Molina. All rights reserved.</p>
-          <p>Made with JavaScript, Django, Tailwind, and a whole lot of</p>
-          <p class="text-2xl">❤️‍🔥</p>
-          <div class="space-x-4 md:justify-start md:space-x-6 m-2 text-xl">
-            <a
-              href="https://x.com/freechiee"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-celestialblue-700"
-              >Twitter</a
-            >
-            <a
-              href="https://github.com/freechie"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-celestialblue-700"
-              >GitHub</a
-            >
-            <a
-              href="https://www.linkedin.com/in/johnrmolina/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-celestialblue-700"
-              >LinkedIn</a
-            >
-          </div>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="font-medium">
+          Made with JavaScript, Django, Tailwind, and a whole lot of ❤️‍🔥
+        </p>
+        <div class="flex flex-wrap items-center gap-5 font-medium">
+          <a
+            href="https://github.com/freechie"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-celestialblue-700 transition"
+            >GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/johnrmolina/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-celestialblue-700 transition"
+            >LinkedIn</a
+          >
+          <a
+            href="{% url 'devtools' %}"
+            class="hover:text-celestialblue-700 transition"
+            >DevTools</a
+          >
+          <a
+            href="{% url 'algorithms' %}"
+            class="hover:text-celestialblue-700 transition"
+            >Algorithms</a
+          >
         </div>
       </div>
     </footer>

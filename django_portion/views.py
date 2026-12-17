@@ -23,7 +23,8 @@ class ProjectViewSet(viewsets.ReadOnlyModelViewSet):
         return super().get_serializer_context()
 
 def index(request):
-    projects = Project.objects.all()
+    featured = Project.objects.filter(is_featured=True).prefetch_related('images', 'tags')
+    projects = featured if featured.exists() else Project.objects.prefetch_related('images', 'tags').all()[:3]
     tags_with_counts = Tag.objects.annotate(
         num_projects=Count('project')).order_by('-num_projects')
     display_items = {'projects': projects}

@@ -1,3 +1,19 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@media (prefers-color-scheme: dark) {
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    background-color: rgb(15 23 42);
+    color: rgb(248 250 252);
+    border-color: rgb(71 85 105);
+  }
+}
+
+img.captcha {
+  display: block;
+  border-radius: 0.375rem;
+  margin-bottom: 0.5rem;
+}

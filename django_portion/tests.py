@@ -121,18 +121,18 @@ class IntegratedSubpagesTests(TestCase):
         response = self.client.get(reverse('devtools'))
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'django_portion/devtools.html')
+        self.assertTemplateUsed(response, 'django_portion/base.html')
         self.assertContains(response, "Dotfiles")
-        self.assertContains(response, "django_portion/devtools/styles.css")
-        self.assertContains(response, "django_portion/devtools/script.js")
+        self.assertContains(response, "https://github.com/freechie/dotfiles")
         self.assertContains(response, "nonce=")
 
     def test_algorithms_page_renders_with_static_assets_and_nonce(self):
         response = self.client.get(reverse('algorithms'))
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'django_portion/algorithms.html')
+        self.assertTemplateUsed(response, 'django_portion/base.html')
         self.assertContains(response, "Introduction to Algorithms")
-        self.assertContains(response, "django_portion/algorithms/styles.css")
-        self.assertContains(response, "django_portion/algorithms/script.js")
+        self.assertContains(response, "https://github.com/freechie/intro-to-algorithms")
 
 
 @override_settings(RATELIMIT_ENABLE=False)

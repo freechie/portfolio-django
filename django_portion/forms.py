@@ -1,5 +1,5 @@
 from django import forms
-from captcha.fields import CaptchaField
+from captcha.fields import CaptchaField, CaptchaTextInput
 
 _INPUT_CLASS = (
     "w-full rounded-md border border-gray-300 dark:border-gray-600 "
@@ -27,4 +27,12 @@ class ContactForm(forms.Form):
             attrs={"rows": 5, "class": _INPUT_CLASS, "placeholder": "Write your message..."}
         ),
     )
-    captcha = CaptchaField()
+    captcha = CaptchaField(
+        label="Human Verification",
+        widget=CaptchaTextInput(
+            attrs={
+                "class": _INPUT_CLASS,
+                "placeholder": "Enter the characters shown",
+            }
+        ),
+    )

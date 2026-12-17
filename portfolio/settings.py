@@ -338,7 +338,8 @@ WEBPACK_LOADER = {
 }
 
 # Sets the image size for `django-simple-captcha`.
-CAPTCHA_IMAGE_SIZE = (100, 60)  # Width x Height in pixels
+CAPTCHA_IMAGE_SIZE = (180, 72)  # Width x Height in pixels
+CAPTCHA_FONT_SIZE = 32
 
 # Email Configuration
 EMAIL_BACKEND = env(
@@ -371,10 +372,10 @@ CONTENT_SECURITY_POLICY = {
     "DIRECTIVES": {
         "default-src": ["'self'"],
         # Webpack's style-loader and react-slick inject runtime styles.
-        "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+        "style-src": ["'self'", "'unsafe-inline'"],
         "script-src": ["'self'", NONCE],
         "connect-src": ["'self'"],
-        "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
+        "font-src": ["'self'", "data:"],
         "img-src": ["'self'", "data:"],
         "object-src": ["'none'"],
         "base-uri": ["'self'"],

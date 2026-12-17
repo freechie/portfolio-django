@@ -1,70 +1,65 @@
 {% extends 'django_portion/base.html' %} {% load static %} {% block content %}
-<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 text-slate-800 dark:text-neutral-200">
-  <h1 class="text-4xl font-bold mb-6 text-slate-900 dark:text-neutral-100">
-    Hey! I'm John R. Molina
-  </h1>
-  <div class="space-y-4 text-lg leading-relaxed">
-    <p>
-      My background is in university advancement and nonprofit fundraising.
-    </p>
-    <p>
-      At Columbia University, I wrote and audited data integrity reports, managed
-      and improved data quality and governance dashboards, and provided technical
-      and data support for Athena Desk, the Alumni &amp; Development Office's
-      advancement system containing more than five million active constituent
-      records.
-    </p>
-    <p>
-      That data management and governance work helped the university reach more
-      people and raise more funds during
-      <a
-        href="https://giving.columbia.edu/campaign-impact"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-celestialblue-500 hover:text-celestialblue-700 underline"
-        >The Columbia Commitment</a
-      >: from more than $2&nbsp;billion and about 100,000 donors at the
-      <a
-        href="https://giving.columbia.edu/columbia-commitment-launches"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-celestialblue-500 hover:text-celestialblue-700 underline"
-        >May 2017 launch</a
-      >
-      to $5.6&nbsp;billion, 199,000 donors, and 160,000 engaged alumni at
-      <a
-        href="https://giving.columbia.edu/campaign-impact"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-celestialblue-500 hover:text-celestialblue-700 underline"
-        >close</a
-      >, including 103,000 first-time donors.
-    </p>
-    <p>
-      Before Columbia, I supported constituent record data quality and processed
-      gifts at the Parkinson's Foundation.
-    </p>
-    <p>
-      I currently work as a freelance developer, building and maintaining
-      websites for nonprofit clients on a pro-bono basis.
-    </p>
-    <p class="font-medium text-slate-900 dark:text-neutral-100">
-      I am looking for a full-time engineering role, either remote or based in
-      the New York metropolitan area.
-    </p>
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 text-slate-800 dark:text-neutral-200">
+  <div class="flex flex-col md:flex-row md:items-center gap-8 mb-6">
+    <img
+      src="{% static 'django_portion/img/copy.webp' %}"
+      alt="John R. Molina"
+      width="128"
+      height="128"
+      decoding="async"
+      loading="lazy"
+      fetchpriority="low"
+      class="avatar-fade-in h-28 w-28 sm:h-32 sm:w-32 rounded-full object-cover ring-2 ring-celestialblue-500 shrink-0"
+    />
+    <div class="avatar-fade-in">
+      <p class="text-sm font-semibold uppercase tracking-wider text-celestialblue-600 dark:text-sky-400 mb-2">
+        Software Engineer · NYC Metro / Remote
+      </p>
+      <h1 class="text-4xl sm:text-5xl font-bold mb-3 text-slate-900 dark:text-neutral-100">
+        John R. Molina
+      </h1>
+      <p class="text-lg text-slate-700 dark:text-neutral-300 max-w-2xl">
+        Building reliable web applications and data systems, with a background in
+        university advancement and nonprofit fundraising.
+      </p>
+    </div>
   </div>
-  <div class="mt-6 flex flex-wrap gap-3">
+
+  <ul class="fade-wave-2 space-y-2 text-base text-slate-700 dark:text-neutral-300 max-w-3xl list-disc list-inside mb-8">
+    <li>
+      <span class="font-semibold text-slate-900 dark:text-neutral-100">Columbia University:</span>
+      Built and audited data integrity reports, governance dashboards, and technical support for 5M+ constituent records during the
+      <a
+        href="https://giving.columbia.edu/campaign-impact"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-celestialblue-500 hover:text-celestialblue-700 underline"
+        >$5.6B Columbia Commitment</a
+      >
+      campaign.
+    </li>
+    <li>
+      <span class="font-semibold text-slate-900 dark:text-neutral-100">Parkinson's Foundation:</span>
+      Supported constituent data quality and gift processing operations.
+    </li>
+    <li>
+      <span class="font-semibold text-slate-900 dark:text-neutral-100">Freelance:</span>
+      Building and maintaining pro-bono websites for nonprofit clients.
+    </li>
+    <li>
+      <span class="font-semibold text-slate-900 dark:text-neutral-100">Education &amp; Interests:</span>
+      First-generation Computer Science graduate (Montclair State University) with roots in Media Arts, film, DAWs, and interactive digital art.
+    </li>
+  </ul>
+
+  <div class="fade-wave-3 flex flex-wrap items-center gap-3">
     <a
-      href="{% url 'project_index' %}"
+      href="{% static 'django_portion/resumes/John_R_Molina_Resume.pdf' %}"
+      target="_blank"
+      rel="noopener noreferrer"
       class="px-5 py-2.5 rounded-md bg-celestialblue-500 hover:bg-celestialblue-600 text-white font-semibold"
     >
-      View Projects
-    </a>
-    <a
-      href="{% url 'resume' %}"
-      class="px-5 py-2.5 rounded-md border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-neutral-100 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold"
-    >
-      Resume
+      View Resume (PDF) ↗
     </a>
     <a
       href="{% url 'contact' %}"
@@ -75,141 +70,143 @@
   </div>
 </section>
 
-<div
-  class="text-center text-3xl font-semibold mt-12 pt-5 dark:text-neutral-100"
->
-  <h2>Selected Work</h2>
-</div>
-<div class="relative overflow-hidden w-full mx-auto responsive-carousel">
-  <!-- Left Scroll Button -->
-  <button id="scrollLeftButton" class="left-scroll-btn">&#9664;</button>
-  <div
-    class="carousel-container flex snap-x snap-mandatory overflow-x-auto scroll-smooth whitespace-nowrap scroll-p-4 px-2"
-  >
-    <div class="project-card snap-start w-screen shrink-0 px-3 py-8 whitespace-normal">
-      <div
-        class="card-bg dark:bg-gradient-to-t from-transparent to-inherit text-slate-700 dark:text-neutral-50 rounded-lg shadow-xl max-w-xl mx-auto"
-      >
-        <div class="card-body p-6">
-          <h2 class="card-title text-3xl font-semibold mb-2">
-            Portfolio Django
-          </h2>
-          <p class="project-description text-md mb-2">
-            Portfolio website on Django 6.0, Wagtail 8.1, and React. 31 tests;
-            local, Docker, and Vercel workflows verified.
-          </p>
-          <div class="card-actions justify-end">
-            <a
-              href="https://github.com/freechie/portfolio-django"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="repo-link btn inline-flex items-center justify-center px-4 py-2 bg-gradient-to-r from-celestialblue-300 to-celestialblue-400 rounded-lg text-neutral-200 mt-4"
-            >
-              Visit Github Repo
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="project-card snap-start w-screen shrink-0 px-3 py-8 whitespace-normal">
-      <div
-        class="card-bg dark:bg-gradient-to-t from-transparent to-inherit text-slate-700 dark:text-neutral-50 rounded-lg shadow-xl max-w-xl mx-auto"
-      >
-        <div class="card-body p-6">
-          <h2 class="card-title text-3xl font-semibold mb-2">
-            Global Economic Impact
-          </h2>
-          <p class="project-description text-md mb-2">
-            Reproducible Plotly analysis with explicit data provenance. 14
-            interactive figures; 20 tests.
-          </p>
-          <div class="card-actions justify-end">
-            <a
-              href="https://github.com/freechie/global-economic-impact-analysis"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="repo-link btn inline-flex items-center justify-center px-4 py-2 bg-gradient-to-r from-celestialblue-300 to-celestialblue-400 rounded-lg text-neutral-200 mt-4"
-            >
-              Visit Github Repo
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="project-card snap-start w-screen shrink-0 px-3 py-8 whitespace-normal">
-      <div
-        class="card-bg dark:bg-gradient-to-t from-transparent to-inherit text-slate-700 dark:text-neutral-50 rounded-lg shadow-xl max-w-xl mx-auto"
-      >
-        <div class="card-body p-6">
-          <h2 class="card-title text-3xl font-semibold mb-2">
-            Fusion Manaba
-          </h2>
-          <p class="project-description text-md mb-2">
-            Server-rendered catalog and persistent cart built with Next.js,
-            TypeScript, and PostgreSQL for my mom's food shop. WIP.
-          </p>
-          <div class="card-actions justify-end">
-            <a
-              href="https://github.com/freechie/fusion-manaba"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="repo-link btn inline-flex items-center justify-center px-4 py-2 bg-gradient-to-r from-celestialblue-300 to-celestialblue-400 rounded-lg text-neutral-200 mt-4"
-            >
-              Visit Github Repo
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="fade-wave-4 flex items-baseline justify-between mb-6">
+    <h2 class="text-3xl font-semibold text-slate-900 dark:text-neutral-100">
+      Selected Work
+    </h2>
+    <a
+      href="{% url 'project_index' %}"
+      class="text-sm font-semibold text-celestialblue-500 hover:text-celestialblue-700"
+    >
+      View all projects →
+    </a>
+  </div>
+
+  <div class="fade-wave-5 grid gap-6 md:grid-cols-3">
+    {% if display_items.projects %}
     {% for project in display_items.projects %}
-    <div class="project-card snap-start w-screen shrink-0 px-3 py-8 whitespace-normal">
-      <div
-        class="card-bg dark:bg-gradient-to-t from-transparent to-inherit text-slate-700 dark:text-neutral-50 rounded-lg shadow-xl max-w-xl mx-auto"
-      >
+    <div class="flex flex-col justify-between rounded-xl shadow-md p-6 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+      <div>
         {% if project.images.first %}
-        <figure>
-          <img
-            src="{{ project.images.first.image.url }}"
-            alt="{{ project.title }}"
-            class="rounded-lg w-full object-cover h-96"
-          />
-        </figure>
+        <img
+          src="{{ project.images.first.image.url }}"
+          alt="{{ project.title }}"
+          class="rounded-lg w-full object-cover h-40 mb-4"
+        />
         {% endif %}
-        <div class="card-body p-6">
-          <h2 class="card-title text-3xl font-semibold mb-2">
-            {{ project.title }}
-          </h2>
-          <p class="project-description text-md mb-2">
-            {{ project.description }}
-          </p>
-          <p class="role text-sm font-mono mb-4">
-            Role: {{ project.contribution_role }}
-          </p>
-          <div class="tags">
-            {% for tag in project.tags.all %}
-            <a
-              href="{% url 'blog_by_tag' tag_name=tag.name %}"
-              class="tag-link bg-gradient-to-r from-indigo-500 to-celestialblue-500 text-neutral-100 text-sm font-mono p-2.5 px-4 m-2 rounded-full inline-block"
-            >
-              {{ tag.name }}
-            </a>
-            {% endfor %}
-          </div>
-          <div class="card-actions justify-end">
-            <a
-              href="{{ project.repo_link }}"
-              class="repo-link btn inline-flex items-center justify-center px-4 py-2 bg-gradient-to-r from-celestialblue-300 to-celestialblue-400 rounded-lg text-neutral-200 mt-4"
-            >
-              Visit Github Repo
-            </a>
-          </div>
+        <h3 class="text-xl font-semibold text-slate-900 dark:text-neutral-100 mb-2">
+          {{ project.title }}
+        </h3>
+        <p class="text-sm text-slate-600 dark:text-neutral-300 mb-4">
+          {{ project.description }}
+        </p>
+      </div>
+      <div>
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          {% for tag in project.tags.all %}
+          <a
+            href="{% url 'blog_by_tag' tag_name=tag.name %}"
+            class="px-2 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-neutral-200"
+          >
+            {{ tag.name }}
+          </a>
+          {% endfor %}
         </div>
+        {% if project.repo_link %}
+        <a
+          href="{{ project.repo_link }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm font-semibold text-celestialblue-500 hover:text-celestialblue-700"
+        >
+          GitHub ↗
+        </a>
+        {% endif %}
       </div>
     </div>
     {% endfor %}
-  </div>
+    {% else %}
+    <div class="flex flex-col justify-between rounded-xl shadow-md p-6 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+      <div>
+        <h3 class="text-xl font-semibold text-slate-900 dark:text-neutral-100 mb-2">
+          Portfolio Django
+        </h3>
+        <p class="text-sm text-slate-600 dark:text-neutral-300 mb-4">
+          Portfolio website on Django 6.0, Wagtail 8.1, and React. 32 tests;
+          local, Docker, and Vercel workflows verified.
+        </p>
+      </div>
+      <div>
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-neutral-200">Django 6</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-neutral-200">Wagtail 8</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-neutral-200">React</span>
+        </div>
+        <a
+          href="https://github.com/freechie/portfolio-django"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm font-semibold text-celestialblue-500 hover:text-celestialblue-700"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </div>
 
-  <!-- Right Scroll Button -->
-  <button id="scrollRightButton" class="right-scroll-btn">&#9654;</button>
-</div>
+    <div class="flex flex-col justify-between rounded-xl shadow-md p-6 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+      <div>
+        <h3 class="text-xl font-semibold text-slate-900 dark:text-neutral-100 mb-2">
+          Global Economic Impact
+        </h3>
+        <p class="text-sm text-slate-600 dark:text-neutral-300 mb-4">
+          Reproducible Plotly analysis with explicit data provenance. 14
+          interactive figures; 20 tests.
+        </p>
+      </div>
+      <div>
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-neutral-200">Python</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-neutral-200">Plotly</span>
+        </div>
+        <a
+          href="https://github.com/freechie/global-economic-impact-analysis"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm font-semibold text-celestialblue-500 hover:text-celestialblue-700"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-between rounded-xl shadow-md p-6 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+      <div>
+        <h3 class="text-xl font-semibold text-slate-900 dark:text-neutral-100 mb-2">
+          Fusion Manaba
+        </h3>
+        <p class="text-sm text-slate-600 dark:text-neutral-300 mb-4">
+          Server-rendered catalog and persistent cart built with Next.js,
+          TypeScript, and PostgreSQL for my mom's food shop. WIP.
+        </p>
+      </div>
+      <div>
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-neutral-200">Next.js</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-neutral-200">TypeScript</span>
+          <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-neutral-200">PostgreSQL</span>
+        </div>
+        <a
+          href="https://github.com/freechie/fusion-manaba"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm font-semibold text-celestialblue-500 hover:text-celestialblue-700"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
 {% endblock %}

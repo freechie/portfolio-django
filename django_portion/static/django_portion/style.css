@@ -102,3 +102,63 @@
     color: #ffffff;
   }
 }
+
+@font-face {
+  font-family: "Google Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/google-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+@keyframes avatarFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.avatar-fade-in,
+.fade-wave-2,
+.fade-wave-3,
+.fade-wave-4,
+.fade-wave-5 {
+  opacity: 0;
+  animation: avatarFadeIn 450ms ease-out forwards;
+}
+
+.avatar-fade-in {
+  animation-delay: 100ms;
+}
+
+.fade-wave-2 {
+  animation-delay: 220ms;
+}
+
+.fade-wave-3 {
+  animation-delay: 340ms;
+}
+
+.fade-wave-4 {
+  animation-delay: 460ms;
+}
+
+.fade-wave-5 {
+  animation-delay: 580ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-fade-in,
+  .fade-wave-2,
+  .fade-wave-3,
+  .fade-wave-4,
+  .fade-wave-5 {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

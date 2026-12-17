@@ -1,140 +1,141 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Introduction to Algorithms</title>
-    <script nonce="{{ request.csp_nonce }}">
-      document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: light)").matches
-        ? "light"
-        : "dark";
-    </script>
-    <link rel="stylesheet" href="{% static 'django_portion/algorithms/styles.css' %}" />
-  </head>
-  <body>
-    <a href="#main" class="skip-link">Skip to main content</a>
-    <header class="top">
-      <a class="github" href="{% url 'index' %}">Portfolio</a>
-      <a
-        class="github"
-        href="https://github.com/freechie/intro-to-algorithms"
-        target="_blank"
-        rel="noopener noreferrer"
-      >GitHub</a>
-      <button class="theme-toggle" id="theme-toggle" type="button">Theme</button>
-    </header>
-
-    <main id="main">
-      <h1>Introduction to Algorithms</h1>
-      <p class="lead">
-        Open <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY.org">STUDY.org</a>
+{% extends 'django_portion/base.html' %}
+{% block title %}Introduction to Algorithms | John R. Molina{% endblock %}
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="avatar-fade-in flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-4xl font-bold text-slate-900 dark:text-neutral-100">
+        Introduction to Algorithms
+      </h1>
+      <p class="text-base text-slate-600 dark:text-neutral-300 mt-1">
+        Open
+        <a
+          href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-celestialblue-500 hover:text-celestialblue-700 underline"
+          >STUDY.org</a
+        >
         and do that day's UDAR TODO first.
       </p>
+    </div>
+    <a
+      href="https://github.com/freechie/intro-to-algorithms"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center justify-center px-4 py-2 rounded-md bg-celestialblue-500 hover:bg-celestialblue-600 text-white text-sm font-semibold shrink-0"
+    >
+      GitHub ↗
+    </a>
+  </div>
 
-      <section>
-        <h2>Now</h2>
-        <ol class="items">
-          <li>
-            <div>
-              <p class="item-title">UDAR SQL, Monday</p>
-              <p class="item-meta">
-                Take 40 minutes.
-                <a href="https://sqlbolt.com/lesson/1">SQLBolt lesson 1</a>
-                and
-                <a href="https://sqlbolt.com/lesson/2">lesson 2</a>,
-                then the short.
-                After that, 5 hours on
-                <a href="https://outlier.ai/">Outlier</a>
-                or
-                <a href="https://app.joinhandshake.com/">Handshake</a>.
-                The week is the UDAR heading in
-                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY.org">STUDY.org</a>.
-              </p>
-            </div>
-            <span class="status status--todo">Not started</span>
-          </li>
-        </ol>
-      </section>
+  <div class="fade-wave-2 space-y-6">
+    <section class="rounded-xl shadow-md p-6 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+      <h2 class="text-2xl font-semibold text-slate-900 dark:text-neutral-100 mb-4">Now</h2>
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div>
+          <p class="text-lg font-semibold text-slate-900 dark:text-neutral-100">UDAR SQL, Monday</p>
+          <p class="text-sm text-slate-600 dark:text-neutral-300 mt-1">
+            Take 40 minutes.
+            <a href="https://sqlbolt.com/lesson/1" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">SQLBolt lesson 1</a>
+            and
+            <a href="https://sqlbolt.com/lesson/2" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">lesson 2</a>,
+            then the short. After that, 5 hours on
+            <a href="https://outlier.ai/" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">Outlier</a>
+            or
+            <a href="https://app.joinhandshake.com/" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">Handshake</a>.
+            The week is the UDAR heading in
+            <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY.org" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">STUDY.org</a>.
+          </p>
+        </div>
+        <span class="shrink-0 self-start px-2.5 py-0.5 text-xs font-medium rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-neutral-300">
+          Not started
+        </span>
+      </div>
+    </section>
 
-      <section>
-        <h2>Done</h2>
-        <ul class="items">
-          <li>
-            <div>
-              <p class="item-title">Udemy intro, recursion, arrays, and strings</p>
-              <p class="item-meta">
-                The finished sections are on the
-                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/tasks/todo.md">task list</a>.
-              </p>
-            </div>
-            <span class="status status--done">Done</span>
-          </li>
-          <li>
-            <div>
-              <p class="item-title"><code>Array&lt;T&gt;</code></p>
-              <p class="item-meta">
-                Templates, iterators, resize, and duplicate checks are in
-                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h">array.h</a>.
-              </p>
-            </div>
-            <span class="status status--done">Done</span>
-          </li>
-        </ul>
-      </section>
+    <section class="rounded-xl shadow-md p-6 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+      <h2 class="text-2xl font-semibold text-slate-900 dark:text-neutral-100 mb-4">Done</h2>
+      <ul class="space-y-4">
+        <li class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-slate-200 dark:border-slate-700 pb-4">
+          <div>
+            <p class="text-lg font-semibold text-slate-900 dark:text-neutral-100">Udemy intro, recursion, arrays, and strings</p>
+            <p class="text-sm text-slate-600 dark:text-neutral-300 mt-1">
+              The finished sections are on the
+              <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/tasks/todo.md" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">task list</a>.
+            </p>
+          </div>
+          <span class="shrink-0 self-start px-2.5 py-0.5 text-xs font-medium rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+            Done
+          </span>
+        </li>
+        <li class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div>
+            <p class="text-lg font-semibold text-slate-900 dark:text-neutral-100"><code class="font-mono text-sky-600 dark:text-sky-400">Array&lt;T&gt;</code></p>
+            <p class="text-sm text-slate-600 dark:text-neutral-300 mt-1">
+              Templates, iterators, resize, and duplicate checks are in
+              <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">array.h</a>.
+            </p>
+          </div>
+          <span class="shrink-0 self-start px-2.5 py-0.5 text-xs font-medium rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+            Done
+          </span>
+        </li>
+      </ul>
+    </section>
 
-      <section>
-        <h2>Next</h2>
-        <ul class="items">
-          <li>
-            <div>
-              <p class="item-title">C++ revival</p>
-              <p class="item-meta">
-                Take 45 minutes with the array you already have.
-                Compile
-                <a href="https://github.com/freechie/intro-to-algorithms/tree/main/cpp/DSA-Project">DSA-Project</a>,
-                then read
-                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h#L49">Append</a>,
-                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h#L50">Insert</a>,
-                and
-                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h#L57">BinarySearchLoop</a>.
-                The steps are in the
-                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY_PLAN.md">study plan</a>.
-              </p>
-            </div>
-            <span class="status status--next">Next</span>
-          </li>
-          <li>
-            <div>
-              <p class="item-title">Makefile and CMake</p>
-              <p class="item-meta">
-                This is still open on the
-                <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/tasks/todo.md">task list</a>.
-                <a href="https://github.com/freechie/intro-to-algorithms/tree/main/cpp/DSA-Project">DSA-Project</a>
-                has no Makefile yet.
-              </p>
-            </div>
-            <span class="status status--progress">In progress</span>
-          </li>
-        </ul>
-      </section>
+    <section class="rounded-xl shadow-md p-6 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+      <h2 class="text-2xl font-semibold text-slate-900 dark:text-neutral-100 mb-4">Next</h2>
+      <ul class="space-y-4">
+        <li class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-slate-200 dark:border-slate-700 pb-4">
+          <div>
+            <p class="text-lg font-semibold text-slate-900 dark:text-neutral-100">C++ revival</p>
+            <p class="text-sm text-slate-600 dark:text-neutral-300 mt-1">
+              Take 45 minutes with the array you already have. Compile
+              <a href="https://github.com/freechie/intro-to-algorithms/tree/main/cpp/DSA-Project" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">DSA-Project</a>,
+              then read
+              <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h#L49" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">Append</a>,
+              <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h#L50" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">Insert</a>,
+              and
+              <a href="https://github.com/freechie/intro-to-algorithms/blob/main/cpp/DSA-Project/ds/array.h#L57" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">BinarySearchLoop</a>.
+              The steps are in the
+              <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY_PLAN.md" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">study plan</a>.
+            </p>
+          </div>
+          <span class="shrink-0 self-start px-2.5 py-0.5 text-xs font-medium rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30">
+            Next
+          </span>
+        </li>
+        <li class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div>
+            <p class="text-lg font-semibold text-slate-900 dark:text-neutral-100">Makefile and CMake</p>
+            <p class="text-sm text-slate-600 dark:text-neutral-300 mt-1">
+              This is still open on the
+              <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/tasks/todo.md" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">task list</a>.
+              <a href="https://github.com/freechie/intro-to-algorithms/tree/main/cpp/DSA-Project" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">DSA-Project</a>
+              has no Makefile yet.
+            </p>
+          </div>
+          <span class="shrink-0 self-start px-2.5 py-0.5 text-xs font-medium rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+            In progress
+          </span>
+        </li>
+      </ul>
+    </section>
 
-      <section>
-        <h2>Later</h2>
-        <p class="later">
-          After the revival, week 2 in the
-          <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY_PLAN.md">study plan</a>
-          is a singly linked list.
-          Add insert at the head, insert at the tail, delete, and reverse.
-          Each lecture in that plan names the CLRS sections to read with it.
-          If you get stuck on Contains Duplicate, open
-          <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-1-algorithms-and-computation/">lecture 1 on OCW</a>.
-          Diagonal, upper, and symmetric matrices can wait.
-          Lower triangular is done.
-          Merge sort and quick sort wait until the linked list exists.
-        </p>
-      </section>
-    </main>
-    <script src="{% static 'django_portion/algorithms/script.js' %}"></script>
-  </body>
-</html>
+    <section class="rounded-xl shadow-md p-6 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+      <h2 class="text-2xl font-semibold text-slate-900 dark:text-neutral-100 mb-3">Later</h2>
+      <p class="text-sm text-slate-600 dark:text-neutral-300 leading-relaxed">
+        After the revival, week 2 in the
+        <a href="https://github.com/freechie/intro-to-algorithms/blob/main/study/STUDY_PLAN.md" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">study plan</a>
+        is a singly linked list. Add insert at the head, insert at the tail, delete, and reverse.
+        Each lecture in that plan names the CLRS sections to read with it.
+        If you get stuck on Contains Duplicate, open
+        <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-1-algorithms-and-computation/" target="_blank" rel="noopener noreferrer" class="text-celestialblue-500 hover:text-celestialblue-700 underline">lecture 1 on OCW</a>.
+        Diagonal, upper, and symmetric matrices can wait. Lower triangular is done.
+        Merge sort and quick sort wait until the linked list exists.
+      </p>
+    </section>
+  </div>
+</section>
+{% endblock %}
