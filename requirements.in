@@ -39,3 +39,4 @@ python-slugify          # For creating URL-friendly slugs
 bandit                  # Security linter
 django-axes
 python-magic
+psycopg[binary]

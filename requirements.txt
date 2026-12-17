@@ -120,6 +120,10 @@ pillow==12.3.0
     #   wagtail
 pillow-heif==1.6.0
     # via willow
+psycopg==3.3.10
+    # via -r requirements.in
+psycopg-binary==3.3.10
+    # via psycopg
 pydantic==2.13.5
     # via
     #   django-ninja

@@ -125,5 +125,5 @@ frontend/static/frontend/*
 # UV / Pip-tools (Optional: Keep .txt files in repo, ignore only if you want purely dynamic)
 # requirements*.txt (We usually KEEP these in git)
 
-.cursor/
+.env*.local
 .vercel
