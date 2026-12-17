@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function adjustMenuForWindowSize() {
-    if (window.innerWidth >= 1024) {
+    if (window.innerWidth >= 640) {
       menuToggleContainer.style.opacity = 0;
       toggleMenu(true);
     } else {
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   navLinks.forEach((link) => {
     link.addEventListener("click", () => {
-      if (window.innerWidth < 1024) {
+      if (window.innerWidth < 640) {
         toggleMenu(false);
       }
     });

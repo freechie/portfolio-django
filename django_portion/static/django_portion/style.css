@@ -10,7 +10,7 @@
   transition: opacity 500ms ease-out;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 639px) {
   #menu {
     opacity: 0;
     height: 0;

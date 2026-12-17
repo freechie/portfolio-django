@@ -121,7 +121,7 @@
               </div>
             </div>
             <div
-              class="flex-none block lg:hidden"
+              class="flex-none block sm:hidden"
               id="menu-toggle-container"
             >
               <button
@@ -139,28 +139,23 @@
               </button>
             </div>
             <div
-              class="w-full block lg:flex lg:items-center lg:w-auto lg:justify-end text-center lg:text-right"
+              class="w-full block sm:flex sm:items-center sm:w-auto sm:justify-end text-center sm:text-right"
               id="menu"
             >
-              <div class="avatar-fade-in flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6 text-lg py-4 lg:py-0">
-                <a
-                  href="/"
-                  class="block lg:inline-block dark:text-platinum-500 hover:text-celestialblue-700"
-                  >Home</a
-                >
+              <div class="avatar-fade-in flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 text-lg py-3 sm:py-0">
                 <a
                   href="{% url 'project_index' %}"
-                  class="block lg:inline-block dark:text-platinum-500 hover:text-celestialblue-700"
+                  class="block sm:inline-block dark:text-platinum-500 hover:text-celestialblue-700"
                   >Projects</a
                 >
                 <a
                   href="/blog/"
-                  class="block lg:inline-block dark:text-platinum-500 hover:text-celestialblue-700"
+                  class="block sm:inline-block dark:text-platinum-500 hover:text-celestialblue-700"
                   >Blog</a
                 >
                 <a
                   href="{% url 'contact' %}"
-                  class="block lg:inline-block dark:text-platinum-500 hover:text-celestialblue-700"
+                  class="block sm:inline-block dark:text-platinum-500 hover:text-celestialblue-700"
                   >Contact</a
                 >
               </div>
