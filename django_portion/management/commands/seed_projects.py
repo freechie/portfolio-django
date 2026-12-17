@@ -11,7 +11,7 @@ PROJECTS = [
         ),
         "repo_link": "https://github.com/freechie/portfolio-django",
         "technologies": "Python, Django 6, Wagtail 8, React, Tailwind CSS, Docker",
-        "status": "in_progress",
+        "status": "completed",
         "is_featured": True,
         "contribution_role": "Full-Stack Engineer",
         "tags": ["python", "django", "wagtail", "react"],
