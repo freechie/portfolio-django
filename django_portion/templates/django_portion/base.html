@@ -4,7 +4,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}My Portfolio{% endblock %}</title>
+    <title>{% block title %}John R. Molina | Software Engineer{% endblock %}</title>
+    <meta
+      name="description"
+      content="John R. Molina is a software engineer based in Northern New Jersey and seeking full-time opportunities in the New York metropolitan area or remote roles."
+    />
+    <meta name="author" content="John R. Molina" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="John R. Molina" />
+    <meta
+      property="og:title"
+      content="John R. Molina | Software Engineer | New York Metropolitan Area"
+    />
+    <meta
+      property="og:description"
+      content="Software engineer seeking full-time opportunities in the New York metropolitan area or remote roles."
+    />
+    <meta property="og:url" content="https://johnrmolina.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@freechiee" />
+    <meta
+      name="twitter:title"
+      content="John R. Molina | Software Engineer | New York Metropolitan Area"
+    />
+    <meta
+      name="twitter:description"
+      content="Software engineer seeking full-time opportunities in the New York metropolitan area or remote roles."
+    />
+    <script type="application/ld+json" nonce="{{ request.csp_nonce }}">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://johnrmolina.vercel.app/#website",
+            "url": "https://johnrmolina.vercel.app/",
+            "name": "John R. Molina",
+            "alternateName": ["John Molina", "Richie Molina", "Richard Molina", "Richie"]
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://johnrmolina.vercel.app/#profile-page",
+            "url": "https://johnrmolina.vercel.app/",
+            "isPartOf": {"@id": "https://johnrmolina.vercel.app/#website"},
+            "mainEntity": {"@id": "https://johnrmolina.vercel.app/#john-molina"}
+          },
+          {
+            "@type": "Person",
+            "@id": "https://johnrmolina.vercel.app/#john-molina",
+            "name": "John R. Molina",
+            "alternateName": ["John Molina", "Richie Molina", "Richard Molina", "freechie"],
+            "url": "https://johnrmolina.vercel.app/",
+            "jobTitle": "Software Engineer",
+            "description": "Software engineer based in Northern New Jersey and seeking full-time opportunities in the New York metropolitan area or remote roles.",
+            "address": {"@type": "PostalAddress", "addressRegion": "New Jersey", "addressCountry": "US"},
+            "sameAs": [
+              "https://github.com/freechie",
+              "https://www.linkedin.com/in/johnrmolina/",
+              "https://x.com/freechiee"
+            ],
+            "knowsAbout": [
+              "Software engineering",
+              "Web application development",
+              "Data systems",
+              "Data quality",
+              "Technical reporting",
+              "Content management systems"
+            ]
+          }
+        ]
+      }
+    </script>
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <meta name="csp-nonce" content="{{ request.csp_nonce }}" />
 
@@ -88,6 +159,16 @@
                 class="block lg:inline-block lg:mt-0 dark:text-platinum-500 hover:text-celestialblue-700"
                 >Contact</a
               >
+              <a
+                href="{% url 'devtools' %}"
+                class="block lg:inline-block lg:mt-0 dark:text-platinum-500 hover:text-celestialblue-700"
+                >DevTools</a
+              >
+              <a
+                href="{% url 'algorithms' %}"
+                class="block lg:inline-block lg:mt-0 dark:text-platinum-500 hover:text-celestialblue-700"
+                >Algorithms</a
+              >
             </div>
           </div>
         </nav>
@@ -103,25 +184,28 @@
     >
       <div class="max-w-6xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
         <div class="text-center">
-          <p>© 2024 John R. Molina. All rights reserved.</p>
+          <p>© 2026 John R. Molina. All rights reserved.</p>
           <p>Made with JavaScript, Django, Tailwind, and a whole lot of</p>
           <p class="text-2xl">❤️‍🔥</p>
           <div class="space-x-4 md:justify-start md:space-x-6 m-2 text-xl">
             <a
-              href="https://twitter.com/rich_txt_editor"
+              href="https://x.com/freechiee"
               target="_blank"
+              rel="noopener noreferrer"
               class="hover:text-celestialblue-700"
               >Twitter</a
             >
             <a
-              href="https://github.com/rich-txt-editor"
+              href="https://github.com/freechie"
               target="_blank"
+              rel="noopener noreferrer"
               class="hover:text-celestialblue-700"
               >GitHub</a
             >
             <a
-              href="https://linkedin.com/in/jrmolin90"
+              href="https://www.linkedin.com/in/johnrmolina/"
               target="_blank"
+              rel="noopener noreferrer"
               class="hover:text-celestialblue-700"
               >LinkedIn</a
             >
