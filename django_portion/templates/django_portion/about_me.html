@@ -1,4 +1,4 @@
-{% extends 'django_portion/base.html' %} {% block content %}
+{% extends 'django_portion/base.html' %} {% load static %} {% block content %}
 <div
   class="min-h-full flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 my-16"
 >
@@ -12,7 +12,7 @@
           <a href="{% url 'contact' %}"
             ><img
               class="mx-auto h-40 w-40 rounded-full xl:w-56 xl:h-56 object-cover hover:blur-sm"
-              src="{{ MEDIA_URL }}/img/copy.webp"
+              src="{% static 'django_portion/img/copy.webp' %}"
               alt="me"
           /></a>
         </div>

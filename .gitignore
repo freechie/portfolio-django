@@ -127,3 +127,12 @@ frontend/static/frontend/*
 
 .env*.local
 .vercel
+
+# Compiled assets needed for Vercel Python-only deployment
+!theme/static/css/dist/
+!theme/static/css/dist/styles.css
+!frontend/static/frontend/
+!frontend/static/frontend/*
+
+# Local Vercel env pulls
+.env*.local

@@ -211,7 +211,10 @@ STATIC_URL = "/static/"
 # for deployment. WhiteNoise uses this directory in production.
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 # The storage backend for static files, configured for WhiteNoise's compression.
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+if os.environ.get("VERCEL"):
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
+else:
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # The absolute filesystem path to the directory for user-uploaded files.
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
@@ -400,4 +403,4 @@ if not DEBUG:
     SECURE_HSTS_PRELOAD = True
 
     # An optimization for WhiteNoise in production.
-    WHITENOISE_USE_FINDERS = False
+    WHITENOISE_USE_FINDERS = bool(os.environ.get("VERCEL"))
