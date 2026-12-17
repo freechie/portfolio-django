@@ -1,20 +1,19 @@
-import json
-from django.http import HttpResponseRedirect, JsonResponse
-from django.shortcuts import render, get_object_or_404, redirect
-from django.utils import timezone
-from django.db.models import Count, Q
+import logging
+from django.conf import settings
 from django.contrib import messages
-from django.urls import reverse
-from django.views.decorators.csrf import csrf_exempt
+from django.core.mail import EmailMessage
+from django.shortcuts import render, get_object_or_404, redirect
+from django.db.models import Count, Q
 from django_ratelimit.decorators import ratelimit
 
 from rest_framework import viewsets
-from rest_framework.response import Response
 from taggit.models import Tag
 
-from .models import Project, Skill, Post, Resume
-from .forms import CommentForm
+from .models import Project, Skill, Resume
+from .forms import ContactForm
 from .serializers import ProjectSerializer
+
+logger = logging.getLogger(__name__)
 
 class ProjectViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Project.objects.prefetch_related('images', 'tags').all()
@@ -56,72 +55,19 @@ def skills_index(request):
     }
     return render(request, 'django_portion/skills_index.html', context)
 
-def blog_index(request):
-    posts = Post.objects.all().order_by('-created_on')
-
-    tags_with_counts = Tag.objects.annotate(
-        total_posts=Count('post', distinct=True),
-        total_projects=Count('project', distinct=True)
-    ).annotate(
-        total_count=Count('post', distinct=True) +
-        Count('project', distinct=True)
-    )
-
-    tags_with_counts_list = [{
-        'name': tag.name,
-        'count': tag.total_count
-    } for tag in tags_with_counts if tag.total_count > 0]
-
-    context = {
-        'posts': posts,
-        'tags_with_counts': tags_with_counts_list,
-    }
-
-    return render(request, 'django_portion/blog_index.html', context)
-
-@ratelimit(key='ip', rate='5/m', method='POST', block=True)
-def blog_detail(request, pk):
-    post = get_object_or_404(Post, pk=pk)
-    comments = post.comments.filter(approved=True)
-    
-    if request.method == 'POST':
-        comment_form = CommentForm(data=request.POST)
-        if comment_form.is_valid():
-            new_comment = comment_form.save(commit=False)
-            new_comment.post = post
-            new_comment.approved = False
-            new_comment.save()
-            messages.success(request, 'Your comment is awaiting moderation.')
-            return HttpResponseRedirect(post.get_absolute_url())
-    else:
-        comment_form = CommentForm()
-
-    tags_with_counts = Tag.objects.annotate(num_posts=Count(
-        'taggit_taggeditem_items')).filter(num_posts__gt=0).order_by('name')
-
-    context = {
-        'post': post,
-        'comments': comments,
-        'tags_with_counts': tags_with_counts,
-        'comment_form': comment_form,
-    }
-    return render(request, 'django_portion/blog_detail.html', context)
-
 def blog_by_tag(request, tag_name):
-    posts = Post.objects.filter(tags__name__in=[tag_name])
     projects = Project.objects.filter(tags__name__in=[tag_name])
-    display_items = {'posts': posts, 'projects': projects}
+    display_items = {'projects': projects}
     
     tags_with_counts = Tag.objects.annotate(
-        num_posts=Count('post', filter=Q(post__tags__name=tag_name), distinct=True),
         num_projects=Count('project', filter=Q(project__tags__name=tag_name), distinct=True)
     ).filter(
-        Q(post__tags__name=tag_name) | Q(project__tags__name=tag_name)
+        Q(project__tags__name=tag_name)
     ).distinct()
 
     tags_with_aggregated_counts = [{
         'name': tag.name,
-        'count': tag.num_posts + tag.num_projects
+        'count': tag.num_projects
     } for tag in tags_with_counts]
 
     return render(request, 'django_portion/tagged_content.html', {
@@ -145,4 +91,31 @@ def resume(request):
 
 @ratelimit(key='ip', rate='5/m', method='POST', block=True)
 def contact(request):
-    return render(request, 'django_portion/contact.html')
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            name = form.cleaned_data['name']
+            email = form.cleaned_data['email']
+            subject = form.cleaned_data['subject']
+            message = form.cleaned_data['message']
+            email_message = EmailMessage(
+                subject=f"[Portfolio Contact] {subject}",
+                body=f"From: {name} <{email}>\n\n{message}",
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                to=[settings.CONTACT_EMAIL],
+                reply_to=[email],
+            )
+            try:
+                email_message.send(fail_silently=False)
+            except Exception:
+                logger.exception("Failed to send contact form email")
+                messages.error(
+                    request,
+                    "Unable to send your message right now. Please email me directly.",
+                )
+            else:
+                messages.success(request, "Thanks! Your message has been sent.")
+                return redirect('contact')
+    else:
+        form = ContactForm()
+    return render(request, 'django_portion/contact.html', {'form': form})

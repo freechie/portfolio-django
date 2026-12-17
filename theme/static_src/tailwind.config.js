@@ -347,7 +347,7 @@ module.exports = {
     },
     fontFamily: {
       sans: [
-        "Open Sans",
+        "Google Sans",
         "ui-sans-serif",
         "system-ui",
         "-apple-system",
@@ -359,7 +359,7 @@ module.exports = {
         "sans-serif",
       ],
       montserrat: [
-        "Montserrat",
+        "Google Sans",
         "ui-sans-serif",
         "system-ui",
         "-apple-system",

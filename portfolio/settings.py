@@ -1,4 +1,5 @@
 import os
+import sys
 import environ
 from pathlib import Path
 from csp.constants import NONCE
@@ -39,7 +40,14 @@ DEBUG = env("DEBUG")
 # This is a security measure to prevent HTTP Host header attacks.
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost', '[::1]', '127.0.0.1'])
 if os.environ.get('VERCEL'):
-    ALLOWED_HOSTS.append('.vercel.app')
+    for vercel_host in (
+        'johnrmolina.vercel.app',
+        os.environ.get('VERCEL_URL'),
+        os.environ.get('VERCEL_PROJECT_PRODUCTION_URL'),
+        os.environ.get('VERCEL_BRANCH_URL'),
+    ):
+        if vercel_host and vercel_host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(vercel_host)
 
 
 # ==============================================================================
@@ -92,10 +100,10 @@ INSTALLED_APPS = [
 
     # Your Wagtail blog app
     'blog',
-
-    # Development-only app
-    "django_browser_reload",
 ]
+
+if DEBUG:
+    INSTALLED_APPS.append("django_browser_reload")
 
 # Middleware processes requests and responses globally. The order is critical.
 MIDDLEWARE = [
@@ -121,10 +129,10 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # Middleware for Content Security Policy.
     "csp.middleware.CSPMiddleware",
-
-    # Development-only middleware
-    "django_browser_reload.middleware.BrowserReloadMiddleware",
 ]
+
+if DEBUG:
+    MIDDLEWARE.append("django_browser_reload.middleware.BrowserReloadMiddleware")
 
 AUTHENTICATION_BACKENDS = [
     # AxesStandaloneBackend should be first to keep track of failed logins
@@ -211,10 +219,18 @@ STATIC_URL = "/static/"
 # for deployment. WhiteNoise uses this directory in production.
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 # The storage backend for static files, configured for WhiteNoise's compression.
-if os.environ.get("VERCEL"):
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
-else:
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": (
+            "whitenoise.storage.CompressedStaticFilesStorage"
+            if os.environ.get("VERCEL") or DEBUG or "test" in sys.argv
+            else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        ),
+    },
+}
 
 # The absolute filesystem path to the directory for user-uploaded files.
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
@@ -289,11 +305,23 @@ CORS_ALLOWED_ORIGINS = [
 
 # A list of origins that are trusted for CSRF purposes, necessary when your
 # frontend and backend are on different subdomains or ports.
-CSRF_TRUSTED_ORIGINS = [
-    "http://127.0.0.1:3000",
-    "https://johnrmolina.vercel.app",
-    "https://*.vercel.app",
-]
+CSRF_TRUSTED_ORIGINS = env.list(
+    'CSRF_TRUSTED_ORIGINS',
+    default=[
+        "http://127.0.0.1:3000",
+        "https://johnrmolina.vercel.app",
+    ],
+)
+if os.environ.get('VERCEL'):
+    for vercel_host in (
+        os.environ.get('VERCEL_URL'),
+        os.environ.get('VERCEL_PROJECT_PRODUCTION_URL'),
+        os.environ.get('VERCEL_BRANCH_URL'),
+    ):
+        if vercel_host:
+            origin = f"https://{vercel_host}"
+            if origin not in CSRF_TRUSTED_ORIGINS:
+                CSRF_TRUSTED_ORIGINS.append(origin)
 
 # Configuration for `django-webpack-loader` to find the stats file generated
 # by Webpack, which maps bundle names to their actual output files.
@@ -312,20 +340,41 @@ WEBPACK_LOADER = {
 # Sets the image size for `django-simple-captcha`.
 CAPTCHA_IMAGE_SIZE = (100, 60)  # Width x Height in pixels
 
+# Email Configuration
+EMAIL_BACKEND = env(
+    "EMAIL_BACKEND",
+    default=(
+        "django.core.mail.backends.console.EmailBackend"
+        if DEBUG
+        else "django.core.mail.backends.smtp.EmailBackend"
+    ),
+)
+EMAIL_HOST = env("EMAIL_HOST", default="")
+EMAIL_PORT = env.int("EMAIL_PORT", default=587)
+EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@johnrmolina.vercel.app")
+CONTACT_EMAIL = env("CONTACT_EMAIL", default="jrm90@me.com")
+
 
 # ==============================================================================
 # SECURITY SETTINGS
 # ==============================================================================
+# Admin URL prefixes (override in production with random slugs)
+DJANGO_ADMIN_URL = env("DJANGO_ADMIN_URL", default="dashboard").strip("/") + "/"
+WAGTAIL_ADMIN_URL = env("WAGTAIL_ADMIN_URL", default="portal").strip("/") + "/"
+
 # Configuration for Content Security Policy (CSP).
 # Enhances security by specifying which dynamic resources are allowed to load.
 CONTENT_SECURITY_POLICY = {
     "DIRECTIVES": {
         "default-src": ["'self'"],
         # Webpack's style-loader and react-slick inject runtime styles.
-        "style-src": ["'self'", "'unsafe-inline'"],
+        "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
         "script-src": ["'self'", NONCE],
         "connect-src": ["'self'"],
-        "font-src": ["'self'", "data:"],
+        "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
         "img-src": ["'self'", "data:"],
         "object-src": ["'none'"],
         "base-uri": ["'self'"],
@@ -335,7 +384,7 @@ CONTENT_SECURITY_POLICY = {
     "INCLUDE_NONCE_IN": ["script-src"],
     # Wagtail and Django admin templates include framework-owned inline scripts.
     # Keep the strict public policy from breaking authenticated administration.
-    "EXCLUDE_URL_PREFIXES": ["/portal/", "/dashboard/"],
+    "EXCLUDE_URL_PREFIXES": [f"/{WAGTAIL_ADMIN_URL}", f"/{DJANGO_ADMIN_URL}"],
 }
 
 # Enables the browser's built-in XSS protection.

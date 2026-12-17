@@ -24,8 +24,8 @@ urlpatterns = [
     # Silence service-worker.js 404s
     path('service-worker.js', lambda r: HttpResponse("", content_type="application/javascript")),
 
-    # Wagtail admin (Obfuscated)
-    path('portal/', include(wagtailadmin_urls)),
+    # Wagtail admin
+    path(settings.WAGTAIL_ADMIN_URL, include(wagtailadmin_urls)),
     
     # Wagtail documents
     path('documents/', include(wagtaildocs_urls)),
@@ -35,8 +35,6 @@ urlpatterns = [
     
     # Portfolio views
     path('projects/', include('django_portion.urls')),
-    path('posts/', django_portion_views.blog_index, name='blog_index'),
-    path('posts/<int:pk>/', django_portion_views.blog_detail, name='blog_detail'),
     path('about/', django_portion_views.about_me, name='about_me'),
     path('skills/', django_portion_views.skills_index, name='skills_index'),
     path('resume/', django_portion_views.resume, name='resume'),
@@ -46,14 +44,14 @@ urlpatterns = [
     
     # API and Third Party
     path('api/', include(router.urls)),
-    path("__reload__/", include("django_browser_reload.urls")),
     path("captcha/", include("captcha.urls")),
-    # Django Admin (Obfuscated)
-    path('dashboard/', admin.site.urls),
+    # Django Admin
+    path(settings.DJANGO_ADMIN_URL, admin.site.urls),
 ]
 
 # Media and Static files for development
 if settings.DEBUG:
+    urlpatterns += [path("__reload__/", include("django_browser_reload.urls"))]
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 

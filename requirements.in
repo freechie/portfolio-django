@@ -9,7 +9,7 @@
 
 # -- Core Frameworks --
 Django==6.0.8
-wagtail==8.0
+wagtail==8.1.1
 gunicorn
 djangorestframework
 

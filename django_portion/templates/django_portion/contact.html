@@ -1,19 +1,18 @@
 {% extends 'django_portion/base.html' %} {% block content %}
-<div class="container mx-auto p-8 flex flex-col md:flex-row">
-  <!-- Content Area -->
-  <div class="flex-grow">
+<div class="container mx-auto p-8 flex flex-col md:flex-row gap-10">
+  <!-- Direct Contact Links -->
+  <div class="md:w-1/2">
     <h1
       class="text-4xl font-bold text-gray-800 dark:text-white mb-6 font-montserrat"
     >
       Contact Me
     </h1>
-    <p class="text-lg dark:text-neutral-200 text-gray-800 mb-4">
+    <p class="text-lg dark:text-neutral-200 text-gray-800 mb-6">
       I am looking for a full-time engineering role, either remote or based in
       the New York metropolitan area. Feel free to reach out through the
-      following channels:
+      following channels or send a message directly:
     </p>
-    <!-- Contact Options -->
-    <div class="space-y-4 text-3xl">
+    <div class="space-y-4 text-2xl">
       <a
         href="mailto:jrm90@me.com"
         class="block text-celestialblue-500 hover:text-celestialblue-700"
@@ -43,6 +42,53 @@
         Résumé
       </a>
     </div>
+  </div>
+
+  <!-- Contact Form -->
+  <div class="md:w-1/2">
+    <h2
+      class="text-2xl font-bold text-gray-800 dark:text-white mb-4 font-montserrat"
+    >
+      Send a Message
+    </h2>
+
+    {% if messages %}
+    <div class="mb-4 space-y-2">
+      {% for message in messages %}
+      <div
+        class="p-3 rounded-md {% if message.tags == 'error' %}bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200{% else %}bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200{% endif %}"
+      >
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'contact' %}" class="space-y-4">
+      {% csrf_token %}
+      {% for field in form %}
+      <div>
+        <label
+          for="{{ field.id_for_label }}"
+          class="block text-sm font-medium text-gray-700 dark:text-neutral-200 mb-1"
+        >
+          {{ field.label }}
+        </label>
+        {{ field }}
+        {% if field.errors %}
+        <p class="text-sm text-red-600 dark:text-red-400 mt-1">
+          {{ field.errors|striptags }}
+        </p>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <button
+        type="submit"
+        class="px-5 py-2.5 rounded-md bg-celestialblue-500 hover:bg-celestialblue-600 text-white font-semibold"
+      >
+        Send Message
+      </button>
+    </form>
   </div>
 </div>
 {% endblock %}

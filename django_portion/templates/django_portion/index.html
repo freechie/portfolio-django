@@ -53,59 +53,32 @@
       the New York metropolitan area.
     </p>
   </div>
-</section>
-
-<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <h2 class="text-3xl font-semibold mb-6 text-slate-900 dark:text-neutral-100">
-    Selected Work
-  </h2>
-  <div class="grid gap-6 md:grid-cols-3">
-    <div class="rounded-lg shadow-md p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-      <a
-        href="https://github.com/freechie/portfolio-django"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-xl font-semibold text-celestialblue-500 hover:text-celestialblue-700"
-        >Portfolio Django</a
-      >
-      <p class="mt-2 text-sm text-slate-600 dark:text-neutral-300">
-        Portfolio website on Django 6.0, Wagtail 8.0, and React. 31 tests;
-        local, Docker, and Vercel workflows verified.
-      </p>
-    </div>
-    <div class="rounded-lg shadow-md p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-      <a
-        href="https://github.com/freechie/global-economic-impact-analysis"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-xl font-semibold text-celestialblue-500 hover:text-celestialblue-700"
-        >Global Economic Impact</a
-      >
-      <p class="mt-2 text-sm text-slate-600 dark:text-neutral-300">
-        Reproducible Plotly analysis with explicit data provenance. 14
-        interactive figures; 20 tests.
-      </p>
-    </div>
-    <div class="rounded-lg shadow-md p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-      <a
-        href="https://github.com/freechie/fusion-manaba"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-xl font-semibold text-celestialblue-500 hover:text-celestialblue-700"
-        >Fusion Manaba</a
-      >
-      <p class="mt-2 text-sm text-slate-600 dark:text-neutral-300">
-        Server-rendered catalog and persistent cart built with Next.js,
-        TypeScript, and PostgreSQL for my mom's food shop. WIP.
-      </p>
-    </div>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a
+      href="{% url 'project_index' %}"
+      class="px-5 py-2.5 rounded-md bg-celestialblue-500 hover:bg-celestialblue-600 text-white font-semibold"
+    >
+      View Projects
+    </a>
+    <a
+      href="{% url 'resume' %}"
+      class="px-5 py-2.5 rounded-md border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-neutral-100 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold"
+    >
+      Resume
+    </a>
+    <a
+      href="{% url 'contact' %}"
+      class="px-5 py-2.5 rounded-md border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-neutral-100 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold"
+    >
+      Contact Me
+    </a>
   </div>
 </section>
 
 <div
   class="text-center text-3xl font-semibold mt-12 pt-5 dark:text-neutral-100"
 >
-  <h2>Coding Projects Portfolio</h2>
+  <h2>Selected Work</h2>
 </div>
 <div class="relative overflow-hidden w-full mx-auto responsive-carousel">
   <!-- Left Scroll Button -->
@@ -113,11 +86,87 @@
   <div
     class="carousel-container flex snap-x snap-mandatory overflow-x-auto scroll-smooth whitespace-nowrap scroll-p-4 px-2"
   >
-    {% for project in display_items.projects %}
-    <div class="project-card snap-start w-screen shrink-0 px-3 py-8">
+    <div class="project-card snap-start w-screen shrink-0 px-3 py-8 whitespace-normal">
       <div
         class="card-bg dark:bg-gradient-to-t from-transparent to-inherit text-slate-700 dark:text-neutral-50 rounded-lg shadow-xl max-w-xl mx-auto"
       >
+        <div class="card-body p-6">
+          <h2 class="card-title text-3xl font-semibold mb-2">
+            Portfolio Django
+          </h2>
+          <p class="project-description text-md mb-2">
+            Portfolio website on Django 6.0, Wagtail 8.1, and React. 31 tests;
+            local, Docker, and Vercel workflows verified.
+          </p>
+          <div class="card-actions justify-end">
+            <a
+              href="https://github.com/freechie/portfolio-django"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="repo-link btn inline-flex items-center justify-center px-4 py-2 bg-gradient-to-r from-celestialblue-300 to-celestialblue-400 rounded-lg text-neutral-200 mt-4"
+            >
+              Visit Github Repo
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card snap-start w-screen shrink-0 px-3 py-8 whitespace-normal">
+      <div
+        class="card-bg dark:bg-gradient-to-t from-transparent to-inherit text-slate-700 dark:text-neutral-50 rounded-lg shadow-xl max-w-xl mx-auto"
+      >
+        <div class="card-body p-6">
+          <h2 class="card-title text-3xl font-semibold mb-2">
+            Global Economic Impact
+          </h2>
+          <p class="project-description text-md mb-2">
+            Reproducible Plotly analysis with explicit data provenance. 14
+            interactive figures; 20 tests.
+          </p>
+          <div class="card-actions justify-end">
+            <a
+              href="https://github.com/freechie/global-economic-impact-analysis"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="repo-link btn inline-flex items-center justify-center px-4 py-2 bg-gradient-to-r from-celestialblue-300 to-celestialblue-400 rounded-lg text-neutral-200 mt-4"
+            >
+              Visit Github Repo
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="project-card snap-start w-screen shrink-0 px-3 py-8 whitespace-normal">
+      <div
+        class="card-bg dark:bg-gradient-to-t from-transparent to-inherit text-slate-700 dark:text-neutral-50 rounded-lg shadow-xl max-w-xl mx-auto"
+      >
+        <div class="card-body p-6">
+          <h2 class="card-title text-3xl font-semibold mb-2">
+            Fusion Manaba
+          </h2>
+          <p class="project-description text-md mb-2">
+            Server-rendered catalog and persistent cart built with Next.js,
+            TypeScript, and PostgreSQL for my mom's food shop. WIP.
+          </p>
+          <div class="card-actions justify-end">
+            <a
+              href="https://github.com/freechie/fusion-manaba"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="repo-link btn inline-flex items-center justify-center px-4 py-2 bg-gradient-to-r from-celestialblue-300 to-celestialblue-400 rounded-lg text-neutral-200 mt-4"
+            >
+              Visit Github Repo
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% for project in display_items.projects %}
+    <div class="project-card snap-start w-screen shrink-0 px-3 py-8 whitespace-normal">
+      <div
+        class="card-bg dark:bg-gradient-to-t from-transparent to-inherit text-slate-700 dark:text-neutral-50 rounded-lg shadow-xl max-w-xl mx-auto"
+      >
+        {% if project.images.first %}
         <figure>
           <img
             src="{{ project.images.first.image.url }}"
@@ -125,7 +174,8 @@
             class="rounded-lg w-full object-cover h-96"
           />
         </figure>
-        <div class="card-body p-4">
+        {% endif %}
+        <div class="card-body p-6">
           <h2 class="card-title text-3xl font-semibold mb-2">
             {{ project.title }}
           </h2>
@@ -155,10 +205,6 @@
           </div>
         </div>
       </div>
-    </div>
-    {% empty %}
-    <div class="no-projects snap-start w-full shrink-0 text-center">
-      <p>No projects available.</p>
     </div>
     {% endfor %}
   </div>

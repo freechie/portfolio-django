@@ -1,7 +1,7 @@
-from django.contrib.auth import get_user_model
-from django.test import TestCase, Client
+from django.core import mail
+from django.test import TestCase, Client, override_settings
 from django.urls import reverse
-from .models import Comment, Post, Project, Skill, Resume
+from .models import Project, Skill, Resume
 
 class ProjectModelTest(TestCase):
     def setUp(self):
@@ -108,38 +108,12 @@ class ViewTests(TestCase):
         response = self.client.get(reverse('project_detail', args=[999]))
         self.assertEqual(response.status_code, 404)
 
-    def test_blog_detail_404(self):
-        # Test accessing a non-existent blog post ID
-        response = self.client.get(reverse('blog_detail', args=[999]))
-        self.assertEqual(response.status_code, 404)
-        
     def test_blog_by_tag_empty(self):
         # Test accessing a tag that doesn't exist
         response = self.client.get(reverse('blog_by_tag', args=['nonexistent']))
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'django_portion/tagged_content.html')
-        self.assertEqual(len(response.context['display_items']['posts']), 0)
         self.assertEqual(len(response.context['display_items']['projects']), 0)
-
-
-class AdminTests(TestCase):
-    def test_comment_search_uses_real_model_fields(self):
-        user = get_user_model().objects.create_superuser(
-            username="admin",
-            email="admin@example.com",
-            password="test-password",
-        )
-        post = Post.objects.create(title="Post", body="Body")
-        Comment.objects.create(post=post, name="Reader", body="Useful comment")
-        self.client.force_login(user)
-
-        response = self.client.get(
-            reverse('admin:django_portion_comment_changelist'),
-            {'q': 'Useful'},
-        )
-
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Useful comment")
 
 
 class IntegratedSubpagesTests(TestCase):
@@ -159,4 +133,52 @@ class IntegratedSubpagesTests(TestCase):
         self.assertContains(response, "Introduction to Algorithms")
         self.assertContains(response, "django_portion/algorithms/styles.css")
         self.assertContains(response, "django_portion/algorithms/script.js")
+
+
+@override_settings(RATELIMIT_ENABLE=False)
+class ContactViewTests(TestCase):
+    def test_contact_get_renders_form(self):
+        response = self.client.get(reverse('contact'))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('form', response.context)
+        self.assertContains(response, 'name="email"')
+
+    @override_settings(
+        EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+    )
+    def test_contact_post_valid_sends_email_and_redirects(self):
+        from captcha.models import CaptchaStore
+
+        captcha = CaptchaStore.objects.create(response='test', challenge='test')
+        response = self.client.post(
+            reverse('contact'),
+            {
+                'name': 'Jane Doe',
+                'email': 'jane@example.com',
+                'subject': 'Engineering Role',
+                'message': 'Hello, let us connect.',
+                'captcha_0': captcha.hashkey,
+                'captcha_1': 'test',
+            },
+        )
+        self.assertRedirects(response, reverse('contact'))
+        self.assertEqual(len(mail.outbox), 1)
+        sent = mail.outbox[0]
+        self.assertEqual(sent.subject, '[Portfolio Contact] Engineering Role')
+        self.assertEqual(sent.reply_to, ['jane@example.com'])
+        self.assertIn('Jane Doe', sent.body)
+
+    def test_contact_post_invalid_shows_errors_without_sending(self):
+        response = self.client.post(
+            reverse('contact'),
+            {
+                'name': '',
+                'email': 'not-an-email',
+                'subject': '',
+                'message': '',
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.context['form'].is_valid())
+        self.assertEqual(len(mail.outbox), 0)
         self.assertContains(response, "nonce=")

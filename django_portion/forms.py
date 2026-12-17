@@ -1,22 +1,30 @@
 from django import forms
-from django.core.validators import MaxLengthValidator
-from .models import Comment
-from django.utils.html import escape
 from captcha.fields import CaptchaField
 
+_INPUT_CLASS = (
+    "w-full rounded-md border border-gray-300 dark:border-gray-600 "
+    "bg-white dark:bg-gray-800 px-3 py-2 text-gray-900 dark:text-white "
+    "focus:outline-none focus:ring-2 focus:ring-celestialblue-500"
+)
 
-class CommentForm(forms.ModelForm):
-    name = forms.CharField(widget=forms.Textarea, validators=[
-                           MaxLengthValidator(50)])
-    body = forms.CharField(widget=forms.Textarea, validators=[
-                           MaxLengthValidator(500)])
+
+class ContactForm(forms.Form):
+    name = forms.CharField(
+        max_length=100,
+        widget=forms.TextInput(attrs={"class": _INPUT_CLASS, "placeholder": "Your name"}),
+    )
+    email = forms.EmailField(
+        max_length=254,
+        widget=forms.EmailInput(attrs={"class": _INPUT_CLASS, "placeholder": "you@example.com"}),
+    )
+    subject = forms.CharField(
+        max_length=150,
+        widget=forms.TextInput(attrs={"class": _INPUT_CLASS, "placeholder": "Subject"}),
+    )
+    message = forms.CharField(
+        max_length=2000,
+        widget=forms.Textarea(
+            attrs={"rows": 5, "class": _INPUT_CLASS, "placeholder": "Write your message..."}
+        ),
+    )
     captcha = CaptchaField()
-
-    class Meta:
-        model = Comment
-        fields = ['name', 'body', 'captcha']
-
-    def clean_body(self):
-        body = self.cleaned_data['body']
-        sanitized_body = escape(body)
-        return sanitized_body
