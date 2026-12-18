@@ -101,16 +101,28 @@
           </a>
           {% endfor %}
         </div>
-        {% if project.repo_link %}
-        <a
-          href="{{ project.repo_link }}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-sm font-semibold text-celestialblue-500 hover:text-celestialblue-700"
-        >
-          GitHub ↗
-        </a>
-        {% endif %}
+        <div class="flex items-center gap-4">
+          {% if project.repo_link %}
+          <a
+            href="{{ project.repo_link }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-semibold text-celestialblue-500 hover:text-celestialblue-700"
+          >
+            GitHub ↗
+          </a>
+          {% endif %}
+          {% if project.link %}
+          <a
+            href="{{ project.link }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+          >
+            Live ↗
+          </a>
+          {% endif %}
+        </div>
       </div>
     </div>
     {% endfor %}
@@ -157,14 +169,24 @@
           <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-neutral-200">Python</span>
           <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-neutral-200">Plotly</span>
         </div>
-        <a
-          href="https://github.com/freechie/global-economic-impact-analysis"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-sm font-semibold text-celestialblue-500 hover:text-celestialblue-700"
-        >
-          GitHub ↗
-        </a>
+        <div class="flex items-center gap-4">
+          <a
+            href="https://github.com/freechie/global-economic-impact-analysis"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-semibold text-celestialblue-500 hover:text-celestialblue-700"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href="https://global-economic-impact-analysis.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+          >
+            Live ↗
+          </a>
+        </div>
       </div>
     </div>
 

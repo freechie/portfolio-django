@@ -319,18 +319,28 @@ export default function ProjectScroller() {
                 )}
 
                 <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-700 text-sm font-semibold">
-                  {project.repoLink ? (
-                    <a
-                      href={project.repoLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-celestialblue-500 hover:text-celestialblue-700"
-                    >
-                      GitHub ↗
-                    </a>
-                  ) : (
-                    <span />
-                  )}
+                  <div className="flex items-center gap-4">
+                    {project.repoLink && (
+                      <a
+                        href={project.repoLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-celestialblue-500 hover:text-celestialblue-700"
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-emerald-600 dark:text-emerald-400 hover:underline"
+                      >
+                        Live ↗
+                      </a>
+                    )}
+                  </div>
                   <a
                     href={project.detailUrl}
                     className="text-slate-600 dark:text-neutral-300 hover:text-celestialblue-500"

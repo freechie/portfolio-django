@@ -36,6 +36,7 @@ PROJECTS = [
             "Six Plotly charts and an ARIMA backtest."
         ),
         "repo_link": "https://github.com/freechie/global-economic-impact-analysis",
+        "link": "https://global-economic-impact-analysis.vercel.app/",
         "technologies": "Python, Plotly, Jupyter, ARIMA",
         "status": "completed",
         "is_featured": True,
