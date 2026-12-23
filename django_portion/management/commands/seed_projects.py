@@ -32,8 +32,8 @@ PROJECTS = [
     {
         "title": "Global Economic Impact Analysis",
         "description": (
-            "World Bank GDP analysis in current and constant 2015 dollars. "
-            "Six Plotly charts and an ARIMA backtest."
+            "Reproducible Plotly analysis with explicit data provenance. "
+            "14 interactive figures; 20 tests."
         ),
         "repo_link": "https://github.com/freechie/global-economic-impact-analysis",
         "link": "https://global-economic-impact-analysis.vercel.app/",
